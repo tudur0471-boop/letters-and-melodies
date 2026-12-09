@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letters & Melodies</title>
+  <style>
+    :root {
+      --paper: #f3e5d5;
+      --cream: #fffaf0;
+      --ink: #49372e;
+      --muted: #806b5b;
+      --rose: #a66d70;
+      --line: #dfc9af;
+      --shadow: 0 12px 30px #65472a20;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 10%, #fff8ec 0, transparent 28%),
+        linear-gradient(135deg, #ead8c4, #f7eee2 55%, #e9d7c3);
+      font-family: Georgia, serif;
+      min-height: 100vh;
+    }
+    button, input, textarea, select { font: inherit; }
+    .site-header {
+      text-align: center;
+      padding: 38px 18px 22px;
+    }
+    .eyebrow {
+      color: var(--rose);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font: 11px Arial, sans-serif;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      letter-spacing: 1px;
+    }
+    h1 {
+      font-size: clamp(35px, 8vw, 58px);
+      margin: 12px 0 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-style: italic;
+      margin: 0 auto;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px 25px;
+    }
+    nav button, .primary, .secondary {
+      border: 1px solid #b89579;
+      border-radius: 999px;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    nav button {
+      color: var(--ink);
+      background: #fff8edaa;
+    }
+    nav button:hover, .secondary:hover { background: #ead4c0; }
+    nav button.active, .primary {
+      color: #fffaf0;
+      background: #805b50;
+      border-color: #805b50;
+    }
+    main {
+      width: min(900px, calc(100% - 30px));
+      margin: 0 auto 55px;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .welcome {
+      text-align: center;
+      padding: 35px 20px 45px;
+    }
+    .welcome h2 { font-size: clamp(27px, 5vw, 38px); }
+    .welcome p {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 570px;
+      margin: 0 auto 24px;
+    }
+    .paper-card {
+      background: linear-gradient(145deg, #fffaf0, #f1dfc9);
+      border: 1px solid #dfc9af;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 25px;
+    }
+    .form-card { max-width: 680px; margin: 0 auto; }
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      color: #674d40;
+      font-size: 14px;
+    }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid #d5bea5;
+      border-radius: 8px;
+      padding: 12px;
+      background: #fffdf8;
+      color: var(--ink);
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px #a66d7020;
+    }
+    textarea { min-height: 165px; resize: vertical; line-height: 1.6; }
+    .hint {
+      color: var(--muted);
+      font: 12px Arial, sans-serif;
+      line-height: 1.5;
+      margin-top: 7px;
+    }
+    .primary { margin-top: 20px; }
+    .primary:hover { background: #69483f; }
+    .secondary { background: transparent; color: var(--ink); }
+    .notice {
+      border-left: 3px solid var(--rose);
+      padding: 10px 13px;
+      background: #f7e9df;
+      color: #70594c;
+      font: 12px/1.6 Arial, sans-serif;
+      margin-top: 18px;
+    }
+    .wall-heading { text-align: center; margin: 8px 0 25px; }
+    .letter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 18px;
+    }
+    .letter {
+      background: linear-gradient(145deg, #fffaf0, #f1dfc9);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 21px;
+      box-shadow: var(--shadow);
+      overflow-wrap: anywhere;
+    }
+    .letter h3 { margin: 0 0 7px; font-size: 22px; }
+    .letter .to, .letter .from, .letter .song {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .letter .message { white-space: pre-wrap; line-height: 1.7; margin: 17px 0; }
+    .song a { color: #8b555b; }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px 12px;
+      font-style: italic;
+    }
+    footer {
+      text-align: center;
+      padding: 25px 15px 35px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    @media (max-width: 520px) {
+      .paper-card { padding: 19px; }
+      .site-header { padding-top: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">A little corner of the internet</div>
+    <h1>Letters &amp; Melodies</h1>
+    <p class="subtitle">Some feelings are easier to write. Some memories come with a song.</p>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <button class="active" data-page="home">Home</button>
+    <button data-page="write">Write a letter</button>
+    <button data-page="wall">Letter wall</button>
+  </nav>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="welcome">
+        <div class="eyebrow">Dear someone,</div>
+        <h2>Leave a little piece of your heart here.</h2>
+        <p>Write a letter, dedicate a melody, and keep a memory in words. You can save a letter privately on this device or add it to this browser's letter wall.</p>
+        <button class="primary" data-go="write">Write your first letter</button>
+      </div>
+      <div class="paper-card">
+        <h3>A note about this first version</h3>
+        <p class="hint">This is a beginner-friendly demo. Letters are saved only in this browser on this device. The public wall is not visible to other people online yet, and private letters are not uploaded anywhere.</p>
+      </div>
+    </section>
+
+    <section id="write" class="page">
+      <div class="paper-card form-card">
+        <div class="eyebrow">Put it into words</div>
+        <h2>Write a letter</h2>
+        <form id="letterForm">
+          <label for="recipient">To</label>
+          <input id="recipient" maxlength="60" placeholder="Who is this letter for?" required>
+
+          <label for="sender">From (optional)</label>
+          <input id="sender" maxlength="60" placeholder="Your name or leave it blank">
+
+          <label for="title">Letter title</label>
+          <input id="title" maxlength="80" placeholder="A little title for your letter" required>
+
+          <label for="message">Your letter</label>
+          <textarea id="message" maxlength="5000" placeholder="Dear..." required></textarea>
+
+          <label for="song">Song dedication (optional)</label>
+          <input id="song" maxlength="100" placeholder="Song title — artist">
+
+          <label for="songUrl">Song link (optional)</label>
+          <input id="songUrl" type="url" placeholder="https://...">
+          <p class="hint">Only add a link to a song page you trust. Don't share private information in a public letter.</p>
+
+          <label for="visibility">Who can see this letter in this demo?</label>
+          <select id="visibility">
+            <option value="private">Private — save on this device only</option>
+            <option value="public">Public — show on this device's letter wall</option>
+          </select>
+
+          <button class="primary" type="submit">Save letter</button>
+          <div class="notice">Please avoid adding addresses, phone numbers, passwords, school details, or other sensitive personal information. This demo does not publish letters to the internet.</div>
+        </form>
+      </div>
+    </section>
+
+    <section id="wall" class="page">
+      <div class="wall-heading">
+        <div class="eyebrow">The little letter wall</div>
+        <h2>Words worth keeping</h2>
+        <p class="subtitle">Public letters saved in this browser appear here.</p>
+      </div>
+      <div id="letterGrid" class="letter-grid"></div>
+    </section>
+  </main>
+
+  <footer>Made with words, memories &amp; melodies ✦</footer>
+
+  <script>
+    const pages = document.querySelectorAll('.page');
+    const navButtons = document.querySelectorAll('nav button');
+
+    function showPage(pageName) {
+      pages.forEach(page => page.classList.toggle('active', page.id === pageName));
+      navButtons.forEach(button => button.classList.toggle('active', button.dataset.page === pageName));
+      if (pageName === 'wall') renderLetters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navButtons.forEach(button => {
+      button.addEventListener('click', () => showPage(button.dataset.page));
+    });
+    document.querySelectorAll('[data-go]').forEach(button => {
+      button.addEventListener('click', () => showPage(button.dataset.go));
+    });
+
+    function getLetters() {
+      try {
+        return JSON.parse(localStorage.getItem('lettersAndMelodies') || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function safeText(tag, className, value) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = value || '';
+      return element;
+    }
+
+    function renderLetters() {
+      const grid = document.getElementById('letterGrid');
+      grid.replaceChildren();
+      const publicLetters = getLetters().filter(letter => letter.visibility === 'public');
+
+      if (!publicLetters.length) {
+        grid.appendChild(safeText('p', 'empty', 'No public letters here yet. Your first note could be the beginning.'));
+        return;
+      }
+
+      publicLetters.slice().reverse().forEach(letter => {
+        const card = document.createElement('article');
+        card.className = 'letter';
+        card.appendChild(safeText('h3', '', letter.title));
+        card.appendChild(safeText('p', 'to', 'To: ' + letter.recipient));
+        if (letter.sender) card.appendChild(safeText('p', 'from', 'From: ' + letter.sender));
+        card.appendChild(safeText('p', 'message', letter.message));
+
+        if (letter.song) {
+          const songLine = safeText('p', 'song', '♪ ' + letter.song);
+          if (letter.songUrl) {
+            try {
+              const url = new URL(letter.songUrl);
+              if (url.protocol === 'https:' || url.protocol === 'http:') {
+                const link = document.createElement('a');
+                link.href = url.href;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = 'Listen to the song';
+                songLine.append(' · ', link);
+              }
+            } catch {}
+          }
+          card.appendChild(songLine);
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('letterForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const letter = {
+        recipient: document.getElementById('recipient').value.trim(),
+        sender: document.getElementById('sender').value.trim(),
+        title: document.getElementById('title').value.trim(),
+        message: document.getElementById('message').value.trim(),
+        song: document.getElementById('song').value.trim(),
+        songUrl: document.getElementById('songUrl').value.trim(),
+        visibility: document.getElementById('visibility').value,
+        createdAt: new Date().toISOString()
+      };
+
+      const letters = getLetters();
+      letters.push(letter);
+      try {
+        localStorage.setItem('lettersAndMelodies', JSON.stringify(letters));
+        event.target.reset();
+        alert('Your letter has been saved on this device.');
+        showPage(letter.visibility === 'public' ? 'wall' : 'home');
+      } catch {
+        alert('This browser could not save the letter. Please check your browser storage settings.');
+      }
+    });
+
+    renderLetters();
+  </script>
+</body>
+</html>
